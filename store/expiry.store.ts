@@ -4,6 +4,37 @@ import { isValidUUID } from "./inventory.store";
 
 /* ===================== TYPES ===================== */
 
+type ExpiryStatus =
+  | "Invalid expiry date"
+  | "Expired"
+  | "Expires Today"
+  | "Expires Within 30 Days"
+  | "Expires Within 60 Days"
+  | "Expires Within 90 Days"
+  | "Valid";
+
+export function checkExpiryStatus(expiryDate: string): ExpiryStatus {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const expiry = new Date(expiryDate);
+  expiry.setHours(0, 0, 0, 0);
+
+  if (isNaN(expiry.getTime())) return "Invalid expiry date";
+
+  const daysLeft = Math.ceil(
+    (expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
+  );
+
+  if (daysLeft < 0) return "Expired";
+  if (daysLeft === 0) return "Expires Today";
+  if (daysLeft <= 30) return "Expires Within 30 Days";
+  if (daysLeft <= 60) return "Expires Within 60 Days";
+  if (daysLeft <= 90) return "Expires Within 90 Days";
+
+  return "Valid";
+}
+
 export type Product = {
   id: string;
   name: string;

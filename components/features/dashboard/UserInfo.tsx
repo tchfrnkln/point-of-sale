@@ -21,14 +21,16 @@ export const UserInfo = ({ name }: { name: string }) => {
   return (
     <>
       {/* HEADER */}
-      <div className="w-full flex justify-between items-center mb-8">
-        <h1 className="text-4xl font-bold">{name}</h1>
+      <div>
+        <div className="w-full flex justify-between items-center mb-8">
+          <h1 className="text-4xl font-bold">{name}</h1>
 
-        <div className="flex items-center gap-6">
+            <LogoutButton />
+        </div>
+        <div className="flex items-center gap-6 py-5">
           <span className="text-sm text-muted-foreground">
             Hello {session.username} from {session.store_name ?? "Unknown Store"}!
           </span>
-          <LogoutButton />
         </div>
       </div>
 

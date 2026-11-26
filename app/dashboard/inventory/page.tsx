@@ -18,7 +18,7 @@ export default function Page() {
 
   return (
     <div className="p-6"> 
-        <div className="w-full flex flex-col justify-between items-end ">
+        <div className="w-full flex flex-col justify-between items-end py-5">
             <UserInfo name="Inventory"/> 
 
             <TableDrawer itemId="createNew" name="Add New Item"/> 

@@ -15,6 +15,7 @@ import { useInventoryStore } from "@/store/inventory.store";
 import { UserInfo } from "@/components/features/dashboard/UserInfo";
 import { useUserStore } from "@/store/user.store";
 import { useAuditLogStore } from "@/store/audit.store";
+import { checkExpiryStatus } from "@/store/expiry.store";
 
 export default function POSPage() {
 
@@ -42,6 +43,7 @@ export default function POSPage() {
 
 
   function printReceipt(cart: CartItem[], businessInfo: BusinessInfo) {
+    // return console.log(cart);
     if (cart.length === 0) return;
 
     const lastPayment = payments[payments.length - 1]
@@ -146,7 +148,7 @@ export default function POSPage() {
 
       <div className="grid grid-cols-3 gap-4">
         {/* LEFT — SCAN & CART */}
-        <div className="col-span-2 space-y-4">
+        <div className="col-span-3 md:col-span-2 space-y-4">
           <Input
             ref={inputRef}
             autoFocus
@@ -159,6 +161,12 @@ export default function POSPage() {
               const product = await findProduct(query, session?.store_id);
               if (!product) return toast.error("Product not found");
               if (product.stockAmount <= 0) return toast.error("Out of stock");
+              console.log("Product", product.expiry_date);
+
+              if(checkExpiryStatus(product.expiry_date) === "Expired"){
+                if (inputRef.current) inputRef.current.value = "";
+                return toast.error(`${product.product_name} Has Expired`)
+              }
 
               addItem({
                 id: crypto.randomUUID(),
@@ -210,7 +218,7 @@ export default function POSPage() {
         </div>
 
         {/* RIGHT — SUMMARY & PAYMENTS */}
-        <div className="space-y-4">
+        <div className="col-span-3 md:col-span-1 space-y-4">
           <h2 className="font-bold text-lg">Checkout</h2>
           <Separator />
 
